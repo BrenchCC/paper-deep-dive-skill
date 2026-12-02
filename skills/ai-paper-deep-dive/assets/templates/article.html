@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="paper-title" content="{{PAPER_TITLE_HTML}}">
+  <meta name="paper-authors" content="{{PAPER_AUTHORS_HTML}}">
+  <meta name="paper-year" content="{{YEAR_HTML}}">
+  <meta name="paper-url" content="{{PAPER_URL_HTML}}">
+  <meta name="code-url" content="{{CODE_URL_HTML}}">
+  <meta name="project-url" content="{{PROJECT_URL_HTML}}">
+  <meta name="dataset-url" content="{{DATASET_URL_HTML}}">
+  <meta name="domains" content="{{TAGS_HTML}}">
+  <title>{{ARTICLE_TITLE_HTML}}</title>
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <header class="paper-header">
+    <p class="eyebrow">{{TAGS_INLINE_HTML}}</p>
+    <h1>{{ARTICLE_TITLE_HTML}}</h1>
+    <p class="subtitle">{{PAPER_TITLE_HTML}}</p>
+    <p class="byline">{{AUTHOR_HTML}} · {{DATE_HTML}}</p>
+    <dl class="paper-meta">
+      <dt>原论文作者</dt><dd>{{PAPER_AUTHORS_HTML}}</dd>
+      <dt>论文链接</dt><dd>{{PAPER_LINK_HTML}}</dd>
+      <dt>代码 / 项目</dt><dd>{{LINKS_HTML}}</dd>
+    </dl>
+  </header>
+
+  <!-- 正文：保持固定主结构，并按论文类型增删小节。所有事实附带来源标记。 -->
+  <main>
+    <h2>1. 论文概述</h2>
+    <p><span class="fact paper">【Paper】</span> 在此准确概括研究问题、核心方法、主要结果与适用边界。</p>
+
+    <h2>2. 背景与相关工作</h2>
+    <p><span class="fact source">【Source】</span> 在此说明研究脉络，并使用 <code>data-cite</code> 标记统一引用。</p>
+
+    <h2>3. 问题定义</h2>
+    <p><span class="fact paper">【Paper】</span> 定义输入、输出、任务目标、符号、假设与评价协议。</p>
+
+    <h2>4. 方法</h2>
+    <h3>4.1 Overall Architecture</h3>
+    <p><span class="fact paper">【Paper】</span> 说明整体数据流，并插入论文总览图。</p>
+    <h3>4.2 核心模块</h3>
+    <p><span class="fact paper">【Paper】</span> 解释模块的输入、输出、作用和必要性。</p>
+    <h3>4.3 关键公式</h3>
+    <p><span class="fact paper">【Paper】</span> 用 MathML 或 KaTeX 静态 HTML 表达公式，并定义所有变量。</p>
+    <h3>4.4 Training</h3>
+    <p><span class="fact paper">【Paper】</span> 说明训练数据、目标函数、优化方式和关键超参数。</p>
+    <figure class="algorithm" aria-label="Algorithm 1: Training">
+      <figcaption class="algorithm-caption"><span class="algorithm-label">Algorithm 1</span><span class="algorithm-title">Training</span></figcaption>
+      <div class="algorithm-io"><div class="algorithm-io-row"><span class="algorithm-io-label">Input:</span><span class="algorithm-io-content">training data D, parameters θ</span></div><div class="algorithm-io-row"><span class="algorithm-io-label">Output:</span><span class="algorithm-io-content">trained parameters θ</span></div></div>
+      <ol class="algorithm-lines"><li class="algorithm-step"><span class="algorithm-line-number" aria-hidden="true"></span><span class="algorithm-line-content"><strong class="algorithm-keyword">for</strong> each batch B in D</span></li><li class="algorithm-step" style="--algorithm-indent:1"><span class="algorithm-line-number" aria-hidden="true"></span><span class="algorithm-line-content">compute objective L(θ; B)</span></li><li class="algorithm-step" style="--algorithm-indent:1"><span class="algorithm-line-number" aria-hidden="true"></span><span class="algorithm-line-content">update θ</span></li><li class="algorithm-step"><span class="algorithm-line-number" aria-hidden="true"></span><span class="algorithm-line-content"><strong class="algorithm-keyword">end for</strong></span></li></ol>
+    </figure>
+    <h3>4.5 Inference</h3>
+    <p><span class="fact paper">【Paper】</span> 说明运行时数据流、解码流程、复杂度和部署约束。</p>
+    <h3>4.6 代码实现对照</h3>
+    <p><span class="fact code">【Code】</span> 将论文概念映射到官方代码文件、类、函数、配置与 checkpoint。</p>
+
+    <h2>5. 实验</h2>
+    <h3>5.1 Experimental Setup</h3>
+    <p><span class="fact paper">【Paper】</span> 说明数据集、基线、指标、算力、训练预算和评测协议。</p>
+    <h3>5.2 Main Results</h3>
+    <p><span class="fact paper">【Paper】</span> 解释主要结果及其统计意义，插入关键结果图表。</p>
+    <h3>5.3 Ablation Study</h3>
+    <p><span class="fact paper">【Paper】</span> 解释消融变量和能够支持的结论。</p>
+    <h3>5.4 Generalization 与 Robustness</h3>
+    <p><span class="fact paper">【Paper】</span> 只讨论论文实际评测的泛化、鲁棒性或分布外能力。</p>
+
+    <h2>6. 方法分析</h2>
+    <h3>6.1 为什么有效？</h3><p><span class="fact analysis">【Analysis】</span> 结合证据解释有效机制。</p>
+    <h3>6.2 核心创新</h3><p><span class="fact analysis">【Analysis】</span> 区分新机制、工程整合与规模化收益。</p>
+    <h3>6.3 与已有方法的本质区别</h3><p><span class="fact analysis">【Analysis】</span> 比较建模对象、归纳偏置、训练信号和适用条件。</p>
+    <h3>6.4 关键假设</h3><p><span class="fact analysis">【Analysis】</span> 列出方法成立依赖的数据、模型、环境或系统假设。</p>
+
+    <h2>7. 局限性</h2>
+    <h3>7.1 作者明确提出的局限</h3><p><span class="fact paper">【Paper】</span> 忠实记录作者声明。</p>
+    <h3>7.2 分析得到的局限</h3><p><span class="fact analysis">【Analysis】</span> 说明证据边界、失败模式、成本和复现风险。</p>
+
+    <h2>8. 启发与研究思考</h2>
+    <p><span class="fact analysis">【Analysis】</span> 提出由现有证据导出的后续研究问题与验证方案。</p>
+
+    <h2>9. 资料来源</h2>
+    <p>完整来源、访问日期、版本、图表出处和引用键记录在 <code>sources.yaml</code> 与 <code>references.bib</code>。</p>
+  </main>
+</body>
+</html>

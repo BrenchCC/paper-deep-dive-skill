@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Paper Deep Dive"
+  short_description: "Create rigorous Chinese deep dives for AI research papers"
+  default_prompt: "Use $ai-paper-deep-dive to create a Chinese AI paper deep dive as styled HTML with sourced figures, citations, and a PDF."
